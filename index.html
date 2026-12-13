@@ -22,10 +22,10 @@ p{margin:0 0 16px;max-width:60ch}
 .btn{display:inline-block;background:var(--lac);color:var(--on);border:0;border-radius:999px;padding:14px 26px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:background .3s}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:32px;padding-bottom:72px}
-.nails{display:flex;align-items:flex-end;justify-content:center;gap:4%;height:300px}
-.nail{flex:1;max-width:76px;background:var(--lac);border-radius:50% 50% 34% 34%/34% 34% 14% 14%;position:relative;transition:background .3s;box-shadow:inset -8px -6px 18px #0003}
-.nail:after{content:"";position:absolute;left:24%;top:14%;width:13%;height:48%;border-radius:99px;background:#ffffff8c}
-.nail:nth-child(1){height:52%}.nail:nth-child(2){height:78%}.nail:nth-child(3){height:92%}.nail:nth-child(4){height:82%}.nail:nth-child(5){height:62%}
+.hand{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;aspect-ratio:800/700}
+.hand>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hand svg{mix-blend-mode:multiply}
+.hand path{fill:var(--lac);stroke:var(--lac);stroke-width:1.6;transition:fill .3s,stroke .3s}
 .swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
 .sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px #8a909c;cursor:pointer;padding:0}
 .sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
@@ -53,7 +53,6 @@ footer.wrap{padding-top:36px;padding-bottom:100px;font-size:15px}
 @media(max-width:760px){
  .hero,.book{grid-template-columns:1fr;gap:32px}
  .hero{padding-top:12px;padding-bottom:48px}
- .nails{height:210px}
  header .btn{display:none}
  section.block,section.alt{padding:48px 0}
  .bar:not([hidden]){display:block;position:fixed;left:12px;right:12px;bottom:12px}
@@ -74,7 +73,11 @@ footer.wrap{padding-top:36px;padding-bottom:100px;font-size:15px}
   <a class="btn" href="#book">Выбрать время</a>
  </div>
  <div>
-  <div class="nails" aria-hidden="true"><i class="nail"></i><i class="nail"></i><i class="nail"></i><i class="nail"></i><i class="nail"></i></div>
+  <div class="hand" role="img" aria-label="Рука с маникюром выбранного оттенка">
+   <img src="hand.jpg" width="800" height="700" alt="">
+   <svg viewBox="0 0 800 700" aria-hidden="true"><path d="M560.5 286.7C561.7 268.3 571.7 255.0 587.5 250.7C600.0 248.7 610.0 258.3 625.8 275.8C636.7 288.3 645.0 301.7 649.0 312.7C641.7 324.2 620.0 336.7 603.3 341.3C600.0 342.3 597.5 343.3 595.0 342.7C586.7 339.2 578.3 328.3 570.8 316.7C564.2 305.8 560.0 296.7 560.5 286.7ZM498.7 448.3C500.0 430.0 513.3 412.5 530.0 409.3C541.7 409.7 553.3 421.7 565.8 434.7C578.3 446.7 589.2 457.5 597.0 469.2C596.3 483.3 573.3 503.3 553.3 514.2C550.0 515.3 547.5 514.2 545.0 512.0C538.3 505.8 531.7 500.0 525.0 491.7C515.0 480.0 507.5 470.8 502.5 462.5C499.7 457.5 498.3 453.3 498.7 448.3ZM380.0 462.5C380.8 445.0 392.5 428.3 410.8 426.3C421.7 428.3 433.3 437.5 445.0 446.3C453.3 452.5 461.7 459.2 468.0 466.7C472.5 476.7 472.5 491.7 465.0 501.7C458.3 510.8 448.3 519.2 439.2 522.5C433.3 523.7 428.3 520.3 423.3 516.3C418.3 511.7 412.5 505.8 406.7 500.8C397.5 492.5 387.5 485.0 382.5 475.8C380.5 470.8 379.7 466.7 380.0 462.5ZM219.7 493.3C220.8 478.3 232.5 467.5 247.5 467.5C260.0 470.8 273.3 478.3 285.0 486.7C292.5 491.7 299.2 496.7 303.0 502.0C305.0 511.7 298.3 523.3 291.7 530.0C286.7 535.3 281.7 538.3 276.7 538.3C270.0 538.0 263.3 535.0 258.3 532.0C253.3 529.5 248.3 526.7 243.3 524.2C233.3 519.2 225.0 513.3 221.3 504.2C220.0 500.0 219.5 496.7 219.7 493.3Z"/></svg>
+   <img class="shine" src="shine.png" width="800" height="700" alt="">
+  </div>
   <div class="swatches" id="swatches" role="group" aria-label="Оттенок лака"></div>
   <p class="tone" id="tone" aria-live="polite"></p>
  </div>
@@ -97,7 +100,7 @@ footer.wrap{padding-top:36px;padding-bottom:100px;font-size:15px}
  </div>
 </div></section>
 </main>
-<footer class="wrap"><strong data-c="name"></strong><br><span data-c="address"></span><br><span data-c="hours"></span></footer>
+<footer class="wrap"><strong data-c="name"></strong><br><span data-c="address"></span><br><span data-c="hours"></span><br><a class="mute" href="https://unsplash.com/photos/persons-hand-with-white-manicure-DtoWpHt2_d8">Фото: Ellie Eshaghi, Unsplash</a></footer>
 <div class="bar"><a class="btn" href="#book">Записаться</a></div>
 <script>
 // ===== ДАННЫЕ КЛИЕНТА: для нового сайта меняется этот блок =====
@@ -154,7 +157,12 @@ $("send").onclick = async () => {
   $("status").textContent=(copied?"Текст заявки скопирован. ":"Скопируйте текст заявки. ")+(C.chatUrl?"Отправьте его мастеру в чате.":"На рабочем сайте здесь откроется чат с мастером.");
 };
 render();
-new IntersectionObserver(e => document.querySelector(".bar").hidden = e[0].isIntersecting).observe($("book"));
+// Нижняя кнопка на телефоне прячется, пока видны первый экран или запись
+const seen = new Set(), io = new IntersectionObserver(es => {
+  es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+  document.querySelector(".bar").hidden = seen.size > 0;
+});
+io.observe(document.querySelector(".hero")); io.observe($("book"));
 </script>
 </body>
 </html>
