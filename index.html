@@ -3,185 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Маникюр в Москве: цены и запись (демо)</title>
+<title>Маникюр в Москве: оттенки, цены и запись (демо)</title>
+<meta name="description" content="Демонстрационный сайт мастера маникюра: примерьте оттенок лака на фото, выберите услугу и время.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 30V14a9 12 0 0 1 18 0v16z' fill='%238f1533'/%3E%3Cpath d='M12 13v9' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' opacity='.8'/%3E%3C/svg%3E">
 <script>
 try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch{document.documentElement.dataset.theme="light"}
 </script>
-<meta name="description" content="Демонстрационный сайт мастера маникюра: цены, выбор оттенка и запись.">
 <style>
-:root{--lac:#9e2342;--btn:#9e2342;--on:#fff;--ink:#17191f;--mute:#5b606c;--line:#d5d8df;--bg:#eef0f4;--card:#fff;color-scheme:light}
-:root[data-theme=dark]{--ink:#eceef3;--mute:#a7adb9;--line:#363b46;--bg:#14161b;--card:#1e2128;color-scheme:dark}
+@font-face{font-family:Unbounded;src:url(f/unbounded-cyrillic.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Unbounded;src:url(f/unbounded-latin.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Unbounded;src:url(f/unbounded-rub.woff2) format("woff2");font-weight:200 900;font-display:swap;unicode-range:U+20BD}
+/* --lac, --on, --btn приходят из выбранного оттенка, остальное считается от него */
+:root{
+  --lac:#8f1533;--on:#fff;--btn:#8f1533;
+  --page:color-mix(in oklab,var(--lac) 7%,#fff);--sheet:#fff;
+  --ink:color-mix(in oklab,var(--btn) 34%,#0c0a10);--mute:color-mix(in oklab,var(--ink) 72%,#fff);
+  --line:color-mix(in oklab,var(--ink) 20%,transparent);--edge:color-mix(in oklab,var(--ink) 52%,transparent);
+  --fill:var(--btn);--fill-on:#fff;
+  --head:Unbounded,"Segoe UI",Roboto,sans-serif;--text:"Segoe UI",-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(18px,4.4vw,64px);color-scheme:light}
+:root[data-theme=dark]{
+  --page:color-mix(in oklab,var(--btn) 20%,#0d0b10);--sheet:color-mix(in oklab,var(--btn) 34%,#17141b);
+  --ink:color-mix(in oklab,var(--lac) 6%,#fff);--mute:color-mix(in oklab,var(--ink) 76%,var(--page));
+  --fill:color-mix(in oklab,var(--lac) 38%,#fff);--fill-on:#17121a;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-.demo{background:#000;color:#fff;font-size:14px;padding:8px 0}
-header.wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px}
-.tools{display:flex;align-items:center;gap:12px}
-.theme{width:44px;height:44px;padding:10px;border:1px solid #8a909c;border-radius:50%;background:none;color:inherit;cursor:pointer}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.55 var(--text);transition:background .5s}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{font-family:var(--head);text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+.demo{background:#100c12;color:#fff;font-size:13px;line-height:1.35;padding:7px 16px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 28px;border:0;border-radius:27px 27px 12px 12px;background:var(--fill);color:var(--fill-on);font:600 15px/1.2 var(--head);text-decoration:none;transition:background .5s,color .5s}
+
+/* ---------- первый экран: слева лак, справа рука ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;min-height:min(780px,calc(100svh - 32px));background:var(--lac);color:var(--on);transition:background .5s,color .5s;overflow:hidden}
+.top{grid-column:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad) 0}
+.logo{display:inline-flex;align-items:center;min-height:44px;font:600 16px/1.2 var(--head);text-decoration:none}
+.theme{width:44px;height:44px;padding:11px;border:0;background:none;border-radius:50%}
 .theme svg{display:block;width:100%;height:100%;fill:currentColor}
-.theme .sun,[data-theme=dark] .theme .moon{display:none}
-[data-theme=dark] .theme .sun{display:block}
-[data-theme=dark] .hand{filter:brightness(.86)}
-.logo{font-weight:800;font-size:20px;color:inherit;text-decoration:none}
-h1{font-size:clamp(38px,7vw,76px);line-height:1;letter-spacing:-.035em;font-weight:800;margin:0 0 20px;text-wrap:balance}
-h2{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 24px}
-h3{font-size:17px;margin:0 0 10px}
-p{margin:0 0 16px;max-width:60ch}
-.mute{color:var(--mute)}
-.btn{display:inline-block;background:var(--btn);color:var(--on);border:0;border-radius:999px;padding:14px 26px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;transition:background .3s}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:32px;padding-bottom:72px}
-.hand{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;aspect-ratio:800/700}
-.hand>*{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hand svg{mix-blend-mode:multiply}
-.hand path{fill:var(--lac);stroke:var(--lac);stroke-width:.4;transition:fill .3s,stroke .3s}
-.swatches{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
-.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px #8a909c;cursor:pointer;padding:0}
-.sw[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-.tone{text-align:center;margin:14px auto 0}
-section.block{background:var(--card);padding:64px 0}
-section.alt{padding:64px 0}
-.service{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:20px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:18px 12px;font:inherit;color:inherit;cursor:pointer}
-.service:hover{background:var(--bg)}
-.service[aria-pressed=true]{background:var(--btn);color:var(--on);border-radius:12px;border-color:transparent}
-.service b{display:block;font-size:19px}
-.service small{font-size:15px}
-.price{font-size:20px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
-.book{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
-.chip{border:1px solid #8a909c;background:var(--card);color:inherit;border-radius:10px;padding:10px 14px;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--btn);color:var(--on);border-color:var(--btn)}
-.ticket{background:var(--card);border-radius:18px;padding:26px;align-self:start}
-.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0 0 20px}
-.ticket dt{color:var(--mute)}.ticket dd{margin:0;font-weight:600;text-align:right}
-.ticket .btn{width:100%}
-#status{min-height:24px;margin:14px 0 0;font-size:15px}
-#message{width:100%;height:120px;margin-top:10px;font:inherit;font-size:15px;padding:10px;border:1px solid var(--line);border-radius:10px;resize:vertical;background:var(--bg);color:inherit}
-footer.wrap{padding-top:36px;padding-bottom:100px;font-size:15px}
+.theme .sun,[data-theme=dark] .theme .moon{display:none}[data-theme=dark] .theme .sun{display:block}
+h1{grid-column:1;padding:clamp(14px,3vh,40px) var(--pad) 0;font-size:clamp(40px,min(5.7vw,10.5vh),86px);font-weight:700;line-height:1.04;letter-spacing:-.035em}
+h1 span{display:block}
+.photo{grid-column:2;grid-row:1/4;position:relative;min-height:0}
+.photo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.photo .paint{mix-blend-mode:multiply}
+.photo .paint path{fill:var(--lac);stroke:var(--lac);stroke-width:.4;transition:fill .5s,stroke .5s}
+[data-theme=dark] .photo{filter:brightness(.88)}
+
+/* веер с образцами: каждая типса стоит на своём радиусе, выбранная выдвигается */
+.fan{--w:58px;--l:174px;--r:204px;--step:8.6deg;grid-column:1;align-self:end;position:relative;height:calc(var(--r) + var(--l) + 34px);margin-top:10px}
+.tip{position:absolute;left:calc(50% - var(--w)/2);bottom:10px;width:var(--w);height:var(--l);padding:0;border:0;background:none;transform-origin:50% 100%;
+  transform:rotate(calc(var(--i)*var(--open,0deg))) translateY(calc(var(--r)*-1));transition:transform .75s cubic-bezier(.2,.9,.25,1)}
+.fan.open{--open:var(--step)}
+.tip[aria-pressed=true]{transform:rotate(calc(var(--i)*var(--open,0deg))) translateY(calc(var(--r)*-1 - 20px));z-index:1}
+.tip:hover{transform:rotate(calc(var(--i)*var(--open,0deg))) translateY(calc(var(--r)*-1 - 9px))}
+.tip[aria-pressed=true]:hover{transform:rotate(calc(var(--i)*var(--open,0deg))) translateY(calc(var(--r)*-1 - 20px))}
+.tip:focus-visible{outline:0}.tip:focus-visible .rim{stroke:#111;stroke-width:5}
+.tip svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 5px #0003)}
+.arch{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:calc(var(--r)*1.62);display:grid;justify-items:center;gap:12px;text-align:center}
+.arch p{font-size:16px;line-height:1.4}
+.hero .btn{background:var(--on);color:color-mix(in oklab,var(--btn) 92%,#000)}
+.hero[data-light] .btn{background:var(--btn);color:#fff}
+
+/* ---------- услуги: выбранная строка закрашена одним мазком ---------- */
+.sec{padding-block:clamp(64px,9vw,124px)}
+h2{font-size:clamp(28px,3.9vw,52px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.sub{margin-top:14px;max-width:34em;color:var(--mute)}
+.services{margin-top:clamp(24px,4vw,44px);display:grid;gap:6px}
+.service{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 24px;width:100%;min-height:84px;padding:16px clamp(14px,2.4vw,34px);border:0;background:none;text-align:left}
+.service::after{content:"";position:absolute;left:clamp(14px,2.4vw,34px);right:clamp(14px,2.4vw,34px);bottom:-3px;height:1px;background:var(--line)}
+.service:last-child::after{display:none}
+.service::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lac);border-radius:46px 22px 30px 46px/46px 34px 14px 46px;transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.3,.8,.2,1),background .5s}
+.service[aria-pressed=true]::before{transform:none}
+.service[aria-pressed=true]{color:var(--on)}
+.service b{display:block;font:600 clamp(17px,2.1vw,27px)/1.2 var(--head);letter-spacing:-.02em}
+.service small{font-size:16px}
+.service .price{font:600 clamp(17px,2.1vw,27px)/1.2 var(--head);letter-spacing:-.02em;white-space:nowrap}
+.service:focus-visible{outline-offset:-4px;border-radius:40px}
+
+/* ---------- запись ---------- */
+.booking{background:var(--sheet);transition:background .5s}
+.book{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px clamp(32px,6vw,96px);margin-top:36px;align-items:start}
+.book h3{font-size:18px;font-weight:600;margin-bottom:14px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:34px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:18px}
+.pick{border:1.5px solid var(--edge);background:none;min-height:50px;border-radius:14px 14px 8px 8px;padding:6px 4px;font:500 16px/1.2 var(--head);transition:background .3s,color .3s}
+.days .pick{min-height:84px;border-radius:34px 34px 10px 10px;padding-top:16px;font-size:clamp(16px,1.7vw,21px)}
+.pick small{display:block;font:400 14px/1.3 var(--text);margin-top:3px}
+.pick:hover{border-color:var(--ink)}
+.pick[aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:var(--fill-on)}
+.hint{color:var(--mute);font-size:16px}
+.ticket{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 26px;background:var(--page);border-radius:28px;padding:28px;transition:background .5s}
+.ticket .big{width:92px;height:auto;align-self:start;filter:drop-shadow(0 5px 9px #0003)}
+.ticket dl{display:grid;gap:12px}
+.ticket dt{font-size:15px;color:var(--mute);line-height:1.3}
+.ticket dd{font:600 17px/1.3 var(--head);letter-spacing:-.01em;overflow-wrap:break-word}
+.ticket .btn,.ticket #status,.ticket textarea{grid-column:1/-1}
+.ticket .btn{margin-top:24px}
+#status{font-size:16px;margin-top:12px}#status:empty{display:none}
+textarea{width:100%;height:124px;margin-top:12px;padding:12px;border:1.5px solid var(--edge);border-radius:12px;background:var(--sheet);color:inherit;font:inherit;font-size:16px;resize:vertical}
+
+/* ---------- что знать заранее ---------- */
+.know{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px clamp(32px,6vw,96px)}
+.know dl{display:grid;gap:28px}
+.know dt{font:600 18px/1.3 var(--head);letter-spacing:-.01em}
+.know dd{margin-top:6px;max-width:36em;color:var(--mute)}
+.know address{font-style:normal;margin-top:18px;line-height:1.6}
+footer{background:var(--lac);color:var(--on);transition:background .5s,color .5s}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between;align-items:center;padding-block:22px;font-size:15px}
+footer a{display:inline-flex;align-items:center;min-height:44px}
 .bar{display:none}
-@media(max-width:760px){
- .hero,.book{grid-template-columns:1fr;gap:32px}
- .hero{padding-top:12px;padding-bottom:48px}
- header .btn{display:none}
- section.block,section.alt{padding:48px 0}
- .bar:not([hidden]){display:block;position:fixed;left:12px;right:12px;bottom:12px}
- .bar .btn{display:block;text-align:center;box-shadow:0 6px 20px #0004}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:none;min-height:0}
+  h1{padding-top:10px;font-size:clamp(36px,11.6vw,72px)}
+  .photo{grid-column:1;grid-row:auto;height:min(72vw,440px);margin-top:20px}
+  .fan{--w:clamp(30px,9.4vw,50px);--l:clamp(96px,29vw,150px);--r:clamp(106px,32.5vw,180px);margin-top:6px}
+  .arch{bottom:20px;gap:8px}.arch p{font-size:15px}
+  .hero .btn{padding-inline:20px;white-space:nowrap}
+  .book,.know{grid-template-columns:minmax(0,1fr)}
+  .days{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ticket{grid-template-columns:64px minmax(0,1fr);gap:0 18px;padding:22px 18px}.ticket .big{width:64px}
+  .bar:not([hidden]){display:block;position:fixed;z-index:5;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  .bar .btn{display:flex;box-shadow:0 6px 22px #0005}
+  footer{padding-bottom:76px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:861px) and (max-height:740px){.fan{--w:48px;--l:140px;--r:168px}}
+@media(max-width:430px){.service{min-height:78px}.service small{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="demo"><div class="wrap">Демонстрационный сайт. Студия, цены и адрес вымышлены.</div></div>
-<header class="wrap"><a class="logo" href="#top" data-c="name"></a><div class="tools"><button class="theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.8 2.8-1.4 1.4zM16.3 17.7l1.4-1.4 2.8 2.8-1.4 1.4zM3.5 19.1l2.8-2.8 1.4 1.4-2.8 2.8zM16.3 6.3l2.8-2.8 1.4 1.4-2.8 2.8z"/></svg></button><a class="btn" href="#book">Записаться</a></div></header>
+<div class="demo">Демонстрационный сайт. Студия, цены и адрес вымышлены</div>
 <main id="top">
-<div class="wrap hero">
- <div>
-  <h1>Маникюр в вашем оттенке</h1>
-  <p data-c="intro"></p>
-  <p class="mute" data-c="place"></p>
-  <a class="btn" href="#book">Выбрать время</a>
- </div>
- <div>
-  <div class="hand" role="img" aria-label="Рука с маникюром выбранного оттенка">
-   <img src="hand.jpg?v=4" width="800" height="700" alt="">
-   <svg viewBox="0 0 800 700" aria-hidden="true"><filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter><path filter="url(#soft)" d="M560.5 286.7C561.7 268.3 571.7 255.0 587.5 250.7C600.0 248.7 610.0 258.3 625.8 275.8C636.7 288.3 645.0 301.7 649.0 312.7C641.7 324.2 620.0 336.7 603.3 341.3C600.0 342.3 597.5 343.3 595.0 342.7C586.7 339.2 578.3 328.3 570.8 316.7C564.2 305.8 560.0 296.7 560.5 286.7ZM498.7 448.3C500.0 430.0 513.3 412.5 530.0 409.3C541.7 409.7 553.3 421.7 565.8 434.7C578.3 446.7 589.2 457.5 597.0 469.2C596.3 483.3 573.3 503.3 553.3 514.2C550.0 515.3 547.5 514.2 545.0 512.0C538.3 505.8 531.7 500.0 525.0 491.7C515.0 480.0 507.5 470.8 502.5 462.5C499.7 457.5 498.3 453.3 498.7 448.3ZM380.0 462.5C380.8 445.0 392.5 428.3 410.8 426.3C421.7 428.3 433.3 437.5 445.0 446.3C453.3 452.5 461.7 459.2 468.0 466.7C472.5 476.7 472.5 491.7 465.0 501.7C458.3 510.8 448.3 519.2 439.2 522.5C433.3 523.7 428.3 520.3 423.3 516.3C418.3 511.7 412.5 505.8 406.7 500.8C397.5 492.5 387.5 485.0 382.5 475.8C380.5 470.8 379.7 466.7 380.0 462.5ZM219.7 493.3C220.8 478.3 232.5 467.5 247.5 467.5C260.0 470.8 273.3 478.3 285.0 486.7C292.5 491.7 299.2 496.7 303.0 502.0C305.0 511.7 298.3 523.3 291.7 530.0C286.7 535.3 281.7 538.3 276.7 538.3C270.0 538.0 263.3 535.0 258.3 532.0C253.3 529.5 248.3 526.7 243.3 524.2C233.3 519.2 225.0 513.3 221.3 504.2C220.0 500.0 219.5 496.7 219.7 493.3Z"/></svg>
-   <img class="shine" src="shine.png?v=4" width="800" height="700" alt="">
+<div class="hero" id="hero">
+  <header class="top"><a class="logo" href="#top" data-c="name"></a>
+    <button class="theme" id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM3.5 4.9l1.4-1.4 2.8 2.8-1.4 1.4zM16.3 17.7l1.4-1.4 2.8 2.8-1.4 1.4zM3.5 19.1l2.8-2.8 1.4 1.4-2.8 2.8zM16.3 6.3l2.8-2.8 1.4 1.4-2.8 2.8z"/></svg></button></header>
+  <h1 aria-live="polite"><span>Маникюр</span> <span>цвета</span> <span id="gen"></span></h1>
+  <div class="photo"><svg viewBox="0 0 800 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Рука с маникюром выбранного оттенка">
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <image href="hand.jpg" width="800" height="700"/>
+    <g class="paint"><path filter="url(#soft)" d="M560.5 286.7C561.7 268.3 571.7 255.0 587.5 250.7C600.0 248.7 610.0 258.3 625.8 275.8C636.7 288.3 645.0 301.7 649.0 312.7C641.7 324.2 620.0 336.7 603.3 341.3C600.0 342.3 597.5 343.3 595.0 342.7C586.7 339.2 578.3 328.3 570.8 316.7C564.2 305.8 560.0 296.7 560.5 286.7ZM498.7 448.3C500.0 430.0 513.3 412.5 530.0 409.3C541.7 409.7 553.3 421.7 565.8 434.7C578.3 446.7 589.2 457.5 597.0 469.2C596.3 483.3 573.3 503.3 553.3 514.2C550.0 515.3 547.5 514.2 545.0 512.0C538.3 505.8 531.7 500.0 525.0 491.7C515.0 480.0 507.5 470.8 502.5 462.5C499.7 457.5 498.3 453.3 498.7 448.3ZM380.0 462.5C380.8 445.0 392.5 428.3 410.8 426.3C421.7 428.3 433.3 437.5 445.0 446.3C453.3 452.5 461.7 459.2 468.0 466.7C472.5 476.7 472.5 491.7 465.0 501.7C458.3 510.8 448.3 519.2 439.2 522.5C433.3 523.7 428.3 520.3 423.3 516.3C418.3 511.7 412.5 505.8 406.7 500.8C397.5 492.5 387.5 485.0 382.5 475.8C380.5 470.8 379.7 466.7 380.0 462.5ZM219.7 493.3C220.8 478.3 232.5 467.5 247.5 467.5C260.0 470.8 273.3 478.3 285.0 486.7C292.5 491.7 299.2 496.7 303.0 502.0C305.0 511.7 298.3 523.3 291.7 530.0C286.7 535.3 281.7 538.3 276.7 538.3C270.0 538.0 263.3 535.0 258.3 532.0C253.3 529.5 248.3 526.7 243.3 524.2C233.3 519.2 225.0 513.3 221.3 504.2C220.0 500.0 219.5 496.7 219.7 493.3Z"/></g>
+    <image href="shine.png" width="800" height="700"/></svg></div>
+  <div class="fan" id="fan" role="group" aria-label="Оттенок лака">
+    <div class="arch"><p>Примерьте оттенок</p><a class="btn" href="#book">Выбрать время</a></div>
   </div>
-  <div class="swatches" id="swatches" role="group" aria-label="Оттенок лака"></div>
-  <p class="tone" id="tone" aria-live="polite"></p>
- </div>
 </div>
-<section class="block"><div class="wrap"><h2>Услуги и цены</h2><div id="services"></div></div></section>
-<section class="alt" id="book"><div class="wrap">
- <h2>Запись</h2>
- <div class="book">
-  <div>
-   <h3>День</h3><div class="chips" id="days" role="group" aria-label="День"></div>
-   <h3>Удобное время</h3><div class="chips" id="times" role="group" aria-label="Время"></div>
-   <p class="mute">Мастер ответит и подтвердит, свободно ли это время.</p>
+
+<section class="sec in" aria-labelledby="h-s">
+  <h2 id="h-s">Услуги и цены</h2>
+  <p class="sub">Снятие старого покрытия и выравнивание уже в цене. Доплат за «сложный цвет» нет.</p>
+  <div class="services" id="services"></div>
+</section>
+
+<section class="sec booking" id="book" aria-labelledby="h-b"><div class="in">
+  <h2 id="h-b">Запись</h2>
+  <div class="book">
+    <div>
+      <h3 id="l-d">День</h3><div class="days" id="days" role="group" aria-labelledby="l-d"></div>
+      <h3 id="l-t">Удобное время</h3><div class="times" id="times" role="group" aria-labelledby="l-t"></div>
+      <p class="hint">Мастер ответит и подтвердит, свободно ли это время.</p>
+    </div>
+    <div class="ticket">
+      <svg class="big" viewBox="-1 0 54 122" aria-hidden="true" id="big"></svg>
+      <dl><div><dt>Услуга</dt><dd id="t-service"></dd></div><div><dt>Оттенок</dt><dd id="t-tone"></dd></div><div><dt>Когда</dt><dd id="t-when"></dd></div><div><dt>Цена</dt><dd id="t-price"></dd></div></dl>
+      <button class="btn" id="send" type="button">Скопировать заявку</button>
+      <p id="status" role="status"></p>
+      <textarea id="message" readonly hidden aria-label="Текст заявки"></textarea>
+    </div>
   </div>
-  <div class="ticket">
-   <dl><dt>Услуга</dt><dd id="t-service"></dd><dt>Оттенок</dt><dd id="t-tone"></dd><dt>Когда</dt><dd id="t-when"></dd><dt>Цена</dt><dd id="t-price"></dd></dl>
-   <button class="btn" id="send">Написать мастеру</button>
-   <p id="status" role="status"></p>
-   <textarea id="message" readonly hidden aria-label="Текст заявки"></textarea>
-  </div>
- </div>
 </div></section>
+
+<section class="sec in know" aria-labelledby="h-k">
+  <div><h2 id="h-k">Перед визитом</h2><address><strong data-c="name"></strong><br><span data-c="address"></span><br><span data-c="place"></span><br><span data-c="hours"></span></address></div>
+  <dl id="know"></dl>
+</section>
 </main>
-<footer class="wrap"><strong data-c="name"></strong><br><span data-c="address"></span><br><span data-c="hours"></span><br><a class="mute" href="https://unsplash.com/photos/persons-hand-with-white-manicure-DtoWpHt2_d8">Фото: Ellie Eshaghi, Unsplash</a></footer>
-<div class="bar"><a class="btn" href="#book">Записаться</a></div>
+<footer><div class="in"><span>Демонстрационный сайт, компания вымышлена</span><a href="https://unsplash.com/photos/persons-hand-with-white-manicure-DtoWpHt2_d8">Фото: Ellie Eshaghi, Unsplash</a></div></footer>
+<div class="bar" hidden><a class="btn" href="#book">Записаться</a></div>
+
 <script>
 // ===== ДАННЫЕ КЛИЕНТА: для нового сайта меняется этот блок =====
 const C = {
   name: "Студия «Пример»",
-  intro: "Выберите оттенок, услугу и удобное время. Заявка соберётся сама, останется отправить её мастеру.",
-  place: "Москва, 5 минут пешком от метро",
-  address: "Москва, адрес студии",
+  place: "5 минут пешком от метро",
+  address: "Москва, Примерная улица, 7",
   hours: "Ежедневно с 10:00 до 21:00",
-  // Ссылка на чат мастера. Для Telegram: "https://t.me/ИМЯ?text=" (текст подставится сам).
-  chatUrl: "",
+  chatUrl: "",   // ссылка на чат мастера, например "https://t.me/ИМЯ?text="
   services: [
     ["Маникюр без покрытия", "1 час", 1500],
-    ["Маникюр с гель-лаком", "2 часа, снятие включено", 2800],
+    ["Маникюр с\u00a0гель\u2011лаком", "2 часа", 2800],
     ["Наращивание", "3 часа", 4500],
     ["Педикюр с покрытием", "2 часа", 3500]
   ],
-  tones: [["Вишня","#9e2342","#fff"],["Коралл","#ea7d69","#17191f"],["Пудра","#e3b9b2","#17191f"],["Хвоя","#2a5c4c","#fff"],["Кобальт","#3a52a6","#fff"],["Ночь","#3a303f","#fff"]],
-  times: ["10:00","12:00","14:00","16:00","18:00","20:00"]
+  // название, «цвета чего», лак, текст на лаке, тёмная версия для кнопок
+  tones: [
+    ["Молоко","молока","#f1e9e2","#2c2420","#6f5f55"],
+    ["Пудра","пудры","#e6bdb5","#3a1f1b","#8a4d43"],
+    ["Коралл","коралла","#f27a64","#33100a","#a83a26"],
+    ["Томат","томата","#cf2a1b","#fff","#b52114"],
+    ["Вишня","вишни","#8f1533","#fff","#8f1533"],
+    ["Шоколад","шоколада","#4d2a21","#fff","#5c3327"],
+    ["Ночь","ночи","#221d35","#fff","#3a3159"],
+    ["Кобальт","кобальта","#2643b8","#fff","#2643b8"],
+    ["Лаванда","лаванды","#b0a2dc","#221a3d","#5c4c96"],
+    ["Хвоя","хвои","#1d5446","#fff","#1d5446"],
+    ["Оливка","оливки","#66651f","#fff","#5d5c1a"]
+  ],
+  startTone: 4,
+  times: ["10:00","12:00","14:00","16:00","18:00","20:00"],
+  know: [
+    ["Скол в первую неделю", "Починим бесплатно. Напишите и пришлите фото, подберём ближайшее окно."],
+    ["Инструменты", "На каждого клиента отдельный стерильный набор. Пакет вскрываем при вас."],
+    ["Опоздали", "Подождём 15 минут. Если больше, сократим услугу или перенесём на другой день."],
+    ["Своя картинка", "Покажите её мастеру в переписке. Скажем заранее, сколько займёт дизайн и сколько стоит."]
+  ]
 };
 // ================================================================
 const $ = id => document.getElementById(id);
-const s = {service:1, tone:0, day:0, time:2};
-const rub = n => n.toLocaleString("ru-RU") + " ₽";
+const s = {service:1, tone:C.startTone, day:0, time:2};
+const rub = n => String(n).replace(/\B(?=(\d{3})+$)/g," ") + " ₽";
 document.querySelectorAll("[data-c]").forEach(e => e.textContent = C[e.dataset.c]);
-const days = Array.from({length:7}, (_,i) => { const d = new Date(); d.setDate(d.getDate()+i+1);
-  return d.toLocaleDateString("ru-RU",{weekday:"short",day:"numeric",month:"long"}); });
+$("know").innerHTML = C.know.map(([a,b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+
+const nail = "M3 46C3 17 12 3 26 3S49 17 49 46V104Q26 117 3 104Z";
+const tip = (c, stick) => (stick ? `<path d="M9 100L20 150H32L43 100Z" fill="#fff" opacity=".5"/>` : "") +
+  `<path class="rim" d="${nail}" fill="${c}" stroke="#fff" stroke-width="2.4"/><path d="M11 50C11 29 16 16 23 12" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".75"/><path d="M11 60V88" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".35"/><path d="M42 40V98Q36 103 26 104Q43 80 42 40Z" fill="#000" opacity=".13"/>`;
+
 function group(box, list, key, cls, fill){
   list.forEach((item,i) => { const b = document.createElement("button"); b.type="button"; b.className=cls;
-    fill(b,item); b.onclick = () => { s[key]=i; render(); }; $(box).append(b); });
+    fill(b,item,i); b.onclick = () => { s[key]=i; render(); }; $(box).append(b); });
 }
-group("swatches", C.tones, "tone", "sw", (b,t) => { b.style.background=t[1]; b.setAttribute("aria-label",t[0]); });
-group("services", C.services, "service", "service", (b,v) => {
-  const l=document.createElement("span"), n=document.createElement("b"), m=document.createElement("small"), p=document.createElement("span");
-  n.textContent=v[0]; m.textContent=v[1]; p.textContent=rub(v[2]); p.className="price"; l.append(n,m); b.append(l,p); });
-group("days", days, "day", "chip", (b,v) => b.textContent=v);
-group("times", C.times, "time", "chip", (b,v) => b.textContent=v);
+group("fan", C.tones, "tone", "tip", (b,t,i) => { b.style.setProperty("--i", i-(C.tones.length-1)/2); b.setAttribute("aria-label",t[0]); b.title=t[0];
+  b.innerHTML = `<svg viewBox="0 0 52 150" aria-hidden="true">${tip(t[2],true)}</svg>`; });
+group("services", C.services, "service", "service", (b,v) => b.innerHTML = `<span><b>${v[0]}</b><small>${v[1]}</small></span><span class="price">${rub(v[2])}</span>`);
+const days = Array.from({length:7}, (_,i) => { const d = new Date(); d.setDate(d.getDate()+i+1); return d; });
+const full = d => d.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+group("days", days, "day", "pick", (b,d) => { b.innerHTML = `${d.getDate()}<small>${d.toLocaleDateString("ru-RU",{weekday:"short"})}</small>`; b.setAttribute("aria-label", full(d)); });
+group("times", C.times, "time", "pick", (b,v) => b.textContent=v);
+
 function render(){
-  for (const [box,key] of [["swatches","tone"],["services","service"],["days","day"],["times","time"]])
-    [...$(box).children].forEach((b,i) => b.setAttribute("aria-pressed", i===s[key]));
-  const t=C.tones[s.tone], v=C.services[s.service];
-  document.documentElement.style.setProperty("--lac",t[1]);
-  const root=document.documentElement, dark=root.dataset.theme==="dark";
-  // в тёмной теме кнопки чуть светлее лака, чтобы не сливались с фоном
-  root.style.setProperty("--btn", dark ? "#"+t[1].slice(1).match(/../g).map(x=>Math.round(parseInt(x,16)*.82+255*.18).toString(16).padStart(2,"0")).join("") : t[1]);
-  root.style.setProperty("--on",t[2]);
+  for (const [box,key] of [["fan","tone"],["services","service"],["days","day"],["times","time"]])
+    [...$(box).querySelectorAll("button")].forEach((b,i) => b.setAttribute("aria-pressed", i===s[key]));
+  const t=C.tones[s.tone], v=C.services[s.service], root=document.documentElement, dark=root.dataset.theme==="dark";
+  root.style.setProperty("--lac",t[2]); root.style.setProperty("--on",t[3]); root.style.setProperty("--btn",t[4]);
+  $("hero").toggleAttribute("data-light", t[3]!=="#fff");
+  $("gen").textContent=t[1];
+  $("big").innerHTML=tip(t[2]);
   $("theme").setAttribute("aria-label", dark ? "Включить светлую тему" : "Включить тёмную тему");
-  $("tone").textContent="Оттенок: "+t[0];
   $("t-service").textContent=v[0]; $("t-tone").textContent=t[0]; $("t-price").textContent=rub(v[2]);
-  $("t-when").textContent=days[s.day]+", "+C.times[s.time];
+  $("t-when").textContent=full(days[s.day])+", "+C.times[s.time];
   $("status").textContent=""; $("message").hidden=true;
 }
 $("send").onclick = async () => {
   const text=`Здравствуйте! Хочу записаться: ${$("t-service").textContent}, ${$("t-when").textContent}. Оттенок: ${$("t-tone").textContent}.`;
-  if (C.chatUrl) { window.open(C.chatUrl+encodeURIComponent(text),"_blank","noopener"); }
+  if (C.chatUrl) window.open(C.chatUrl+encodeURIComponent(text),"_blank","noopener");
   $("message").value=text; $("message").hidden=false;
-  let copied=false; try { await navigator.clipboard.writeText(text); copied=true; } catch {}
-  $("status").textContent=(copied?"Текст заявки скопирован. ":"Скопируйте текст заявки. ")+(C.chatUrl?"Отправьте его мастеру в чате.":"На рабочем сайте здесь откроется чат с мастером.");
+  let ok=false; try { await navigator.clipboard.writeText(text); ok=true; } catch { $("message").select(); try { ok=document.execCommand("copy"); } catch {} }
+  $("status").textContent=(ok?"Заявка скопирована. ":"Скопируйте текст ниже. ")+(C.chatUrl?"Отправьте её мастеру в чате.":"На рабочем сайте здесь откроется чат с мастером.");
 };
-$("theme").onclick = () => {
-  const d=document.documentElement.dataset; d.theme = d.theme==="dark" ? "light" : "dark";
-  try { localStorage.theme=d.theme; } catch {}
-  render();
-};
+$("theme").onclick = () => { const d=document.documentElement.dataset; d.theme = d.theme==="dark" ? "light" : "dark"; try { localStorage.theme=d.theme; } catch {} render(); };
 render();
-// Нижняя кнопка на телефоне прячется, пока видны первый экран или запись
-const seen = new Set(), io = new IntersectionObserver(es => {
-  es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
-  document.querySelector(".bar").hidden = seen.size > 0;
-});
-io.observe(document.querySelector(".hero")); io.observe($("book"));
+requestAnimationFrame(() => requestAnimationFrame(() => $("fan").classList.add("open")));   // веер раскрывается один раз
+// нижняя кнопка на телефоне видна только между первым экраном и записью
+const seen = new Set([1]), io = new IntersectionObserver(es => { seen.delete(1);
+  es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); document.querySelector(".bar").hidden = seen.size > 0; });
+io.observe($("hero")); io.observe($("book"));
 </script>
 </body>
 </html>

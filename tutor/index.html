@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Репетитор Пример: математика онлайн, 5–11 класс, ОГЭ и ЕГЭ</title>
+<meta name="description" content="Демонстрационный сайт репетитора по математике: занятия онлайн для 5–11 класса, подготовка к ОГЭ и ЕГЭ, цены, ответы родителям и запись на первую встречу.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cpath d='M8 0v32M16 0v32M24 0v32M0 8h32M0 16h32M0 24h32' stroke='%23b9d2f0'/%3E%3Cpath d='M6 3Q16 45 26 3' fill='none' stroke='%231d2b8f' stroke-width='3.5'/%3E%3Ccircle cx='16' cy='24' r='4.5' fill='%23d3202f'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Old Standard";src:url(f/oldstd-cyrillic-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Old Standard";src:url(f/oldstd-latin-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+221A}
+@font-face{font-family:"Old Standard";src:url(f/oldstd-cyrillic-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Old Standard";src:url(f/oldstd-latin-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+221A}
+@font-face{font-family:"Old Standard";src:url(f/oldstd-cyrillic-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:"Old Standard";src:url(f/oldstd-latin-400i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+221A}
+@font-face{font-family:"Old Standard";src:url(f/oldstd-rub.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20BD}
+@font-face{font-family:"Old Standard";src:url(f/oldstd-rub.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+20BD}
+:root{
+  /* тетрадь: клетка, синяя ручка, красная ручка, зелёная обложка */
+  --paper:#fff;--cell:#c3d8f1;--ink:#1a2370;--pen:#2032b0;--dot:#d3202f;--wash:#eef4fc;--cover:#a9cba2;--cover-ink:#14331b;
+  --muted:#474f7d;--line:#b9c7e4;
+  --head:"Old Standard",Georgia,"Noto Serif","Times New Roman",serif;--math:var(--head);
+  --text:"Segoe UI",Roboto,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(16px,4.4vw,64px);--max:1340px;
+  --u:34px;--gx:0px;--gy:0px;
+  --grid:linear-gradient(var(--cell) 1px,#0000 1px) 0 var(--gy)/var(--u) var(--u),linear-gradient(90deg,var(--cell) 1px,#0000 1px) var(--gx) 0/var(--u) var(--u)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--text);overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none} fieldset{border:0;min-width:0} a{color:inherit}
+h1,h2,h3{font-family:var(--head);font-weight:700;letter-spacing:-.012em;line-height:1.06;text-wrap:balance;overflow-wrap:normal}
+p{text-wrap:pretty}
+h2{font-size:clamp(34px,4.9vw,64px)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.in{max-width:var(--max);margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nw{white-space:nowrap}
+.skip{position:absolute;left:8px;top:-80px;background:#fff;padding:12px 16px;z-index:5}
+.skip:focus{top:8px}
+.demo{background:var(--ink);color:#fff;font-size:13px;line-height:1.35;padding:7px 16px;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:2px solid var(--pen);border-radius:3px;background:var(--pen);color:#fff;font-weight:600;text-decoration:none;transition:background .15s,color .15s}
+.btn:hover{background:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)} .btn.ghost:hover{background:var(--ink);color:#fff}
+
+/* ---------- первый экран ---------- */
+.hero{position:relative;background:var(--grid),#fff;overflow:hidden;border-bottom:1px solid var(--cell)}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:calc(var(--pad) - 14px);width:2px;background:var(--dot);opacity:.65}
+.top{display:flex;align-items:center;gap:28px;min-height:64px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 22px/1 var(--head);text-decoration:none;margin-right:auto;white-space:nowrap}
+.brand svg{width:30px;height:30px;flex:none}
+.top nav{display:flex;gap:26px}
+.top nav a{min-width:44px;justify-content:center;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:16px}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.top nav a:last-child{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(24px,4vw,72px);align-items:center;padding-block:8px 36px}
+h1{font-size:clamp(42px,5.9vw,84px);line-height:.98;letter-spacing:-.02em}
+.lead{margin-top:24px;font-size:clamp(17px,1.35vw,19px);max-width:32em}
+.lead,.cta p,.why p,.full{background:#fffc;box-shadow:0 0 6px 4px #fffc}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:26px}
+.cta p{font-size:15px;line-height:1.4}
+
+/* график */
+.lab{min-width:0}
+.eq{font:italic 400 clamp(36px,5vw,70px)/1.15 var(--math);white-space:nowrap;min-height:1.2em;text-align:center}
+.eq sup,.full sup{font-size:.6em;line-height:0;vertical-align:.55em;font-style:normal}
+.eq b{font-weight:700;font-style:normal;color:var(--dot)}
+.eq i,.full i{font-style:normal}
+.full{width:max-content;max-width:100%;margin-inline:auto;font:italic 400 20px/1.4 var(--math);text-align:center;margin-top:4px}
+.full span{font:400 15px var(--text)}
+.plot{position:relative;height:clamp(350px,50vh,500px);margin:4px 0 8px;
+  -webkit-mask-image:linear-gradient(#0000,#000 34px,#000 calc(100% - 26px),#0000);mask-image:linear-gradient(#0000,#000 34px,#000 calc(100% - 26px),#0000)}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.ax{stroke:var(--ink);stroke-width:1.6} .tick{stroke:var(--ink);stroke-width:1.6}
+.num{font:500 13px var(--text);fill:var(--ink)}
+.halo{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.curve{fill:none;stroke:var(--pen);stroke-width:5;stroke-linecap:round}
+.base{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:2 7;stroke-linecap:round;opacity:.65}
+.area{fill:var(--pen);opacity:.1}
+.drop{stroke:var(--dot);stroke-width:2;stroke-dasharray:5 5}
+.root{fill:#fff;stroke:var(--ink);stroke-width:3.5}
+.coord{font:700 21px var(--head);fill:var(--ink)}
+.pull{font:italic 21px var(--head);fill:var(--dot);paint-order:stroke;stroke:#fff;stroke-width:6px}
+.axn{font:italic 25px var(--math);fill:var(--ink)}
+.grab{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;z-index:1}
+.grab::before{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--dot);border:4px solid #fff;box-shadow:0 0 0 2px var(--ink);transition:inset .15s}
+.grab:hover::before,.grab.on::before{inset:13px}
+.grab.on{cursor:grabbing}
+.grab:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;border-radius:50%}
+.grab.fresh::after{content:"";position:absolute;inset:12px;border-radius:50%;border:3px solid var(--dot);animation:ping 1.9s ease-out infinite}
+@keyframes ping{0%{transform:scale(.8);opacity:1}75%,100%{transform:scale(1.9);opacity:0}}
+.under{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 28px;align-items:start}
+.knobs{display:flex;gap:10px}
+.knob{text-align:center}
+.knob output{display:block;font:italic 21px/1.3 var(--math);margin-bottom:5px;white-space:nowrap}
+.knob div{display:flex;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden;background:#fff}
+.knob button{flex:1;width:44px;min-width:44px;height:44px;border:0;background:transparent;font-size:22px;line-height:1;padding:0}
+.knob button+button{border-left:1.5px solid var(--ink)}
+.knob button:hover:not([aria-disabled=true]){background:var(--wash)}
+.knob button[aria-disabled=true]{opacity:.45;cursor:default}
+.knob button:focus-visible{outline-offset:-5px}
+.why{font-size:16px;line-height:1.45;min-height:5.8em}
+.why p+p{margin-top:5px}
+.task{position:relative;margin-top:12px;background:#fff;border:1.5px solid var(--ink);padding:13px 18px;display:flex;align-items:center;gap:10px 18px;min-height:88px}
+.task p{flex:1;font-size:16px;line-height:1.4}
+.task b{display:block;font:700 21px/1.25 var(--head)}
+.task .btn{min-height:44px;padding:8px 16px;flex:none}
+.task.ok{border-color:var(--dot)}
+.task.ok b{color:var(--dot);font-style:italic;font-weight:400;font-size:25px}
+/* галочка красной ручкой */
+.task svg{display:none;flex:none;width:46px;height:40px}
+.task.ok svg{display:block}
+.task path{fill:none;stroke:var(--dot);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;animation:tickpen .45s ease-out both}
+@keyframes tickpen{from{stroke-dashoffset:70}}
+
+/* ---------- занятие ---------- */
+section{scroll-margin-top:12px}
+.sec{padding-block:clamp(60px,8.5vw,120px)}
+.lesson h2{max-width:14em}
+.ruler{margin:clamp(28px,4vw,48px) 0 0}
+/* школьная линейка: 55 делений, одно деление одна минута */
+.bar{position:relative;display:flex;height:clamp(76px,8vw,104px);border:1.5px solid var(--ink);border-bottom:0;background:#fff;padding-bottom:22px}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;pointer-events:none;border-bottom:1.5px solid var(--ink);background:
+  linear-gradient(90deg,var(--ink) 1.5px,#0000 1.5px) 0 100%/calc(100%/11) 20px repeat-x,linear-gradient(90deg,var(--ink) 1px,#0000 1px) 0 100%/calc(100%/55) 11px repeat-x,#fff}
+.bar span{white-space:nowrap;display:flex;align-items:center;justify-content:center;font:700 clamp(18px,2.3vw,30px) var(--head);min-width:0}
+.bar span+span{border-left:1.5px solid var(--ink)}
+.c0{background:#fff}.c1{background:#cfe0f6}.c2{background:var(--cover)}.c3{background:var(--pen);color:#fff}
+.marks{position:relative;height:30px;font-size:15px;margin:6px 1px 0}
+.marks span{position:absolute;transform:translateX(-50%)} .marks span:first-child{transform:none}.marks span:last-child{transform:translateX(-100%)}
+.lesson-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(32px,6vw,96px);margin-top:28px;align-items:start}
+.steps li{display:grid;grid-template-columns:8.6em 1fr;gap:4px 20px;padding:20px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0;padding-top:6px}
+.steps .t{font:700 20px/1.4 var(--head);white-space:nowrap}
+.steps .t i{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);margin-right:9px;vertical-align:-1px}
+.steps h3{font-size:25px;line-height:1.25;letter-spacing:-.01em;margin-bottom:5px}
+.steps p{color:var(--muted)}
+.note h3{font-size:29px;line-height:1.2}
+.note>p{margin-top:8px;color:var(--muted)}
+.msg{--u:26px;margin-top:20px;background:var(--grid),#fff;border:1px solid var(--cell);padding:24px 26px}
+.msg dd{font:italic 22px/1.25 var(--head);color:var(--pen)}
+.msg dt{font-weight:700} .msg dd+dt{margin-top:10px}
+
+/* ---------- цены ---------- */
+.price{background:var(--wash)}
+.plans{margin-top:clamp(24px,4vw,44px);border-top:1.5px solid var(--ink)}
+.plan{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) auto;gap:8px 32px;align-items:center;padding:26px 0;border-bottom:1.5px solid var(--ink)}
+.plan h3{font-size:clamp(40px,5.6vw,78px);line-height:1}
+.plan .sum{text-align:right;font:700 clamp(32px,3.9vw,52px)/1.1 var(--head);letter-spacing:-.02em;white-space:nowrap}
+.plan .sum a{display:flex;align-items:center;justify-content:flex-end;min-height:44px;font:600 16px var(--text);letter-spacing:0;text-underline-offset:4px}
+.terms{margin-top:22px;max-width:46em}
+.month{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px 48px}
+.month h3{font-size:clamp(28px,3vw,38px)}
+.month .sub{margin-top:10px;color:var(--muted)}
+table{border-collapse:collapse;width:100%}
+.mt th,.mt td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;font-weight:400}
+.mt thead th{font-size:15px;color:var(--muted);padding-top:4px}
+.mt tbody tr{border-top:1px solid #9db3d3}
+.mt tbody th{font-weight:600}
+.mt td:last-child,.mt th:last-child{text-align:right;padding-right:0;white-space:nowrap}
+.mt tbody td:last-child{font-weight:700}
+
+/* ---------- вопросы ---------- */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(32px,6vw,96px);align-items:start}
+.faq-grid h2{font-size:clamp(32px,3.7vw,50px)}
+.faq-grid>div:first-child p{margin-top:16px;color:var(--muted);max-width:24em}
+details{border-bottom:1px solid var(--line)} details:first-child{border-top:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:64px;padding:16px 0;cursor:pointer;font:700 clamp(21px,1.9vw,25px)/1.25 var(--head);letter-spacing:0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:13px;height:13px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s;margin-right:6px}
+details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+summary:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+details p{padding:0 44px 22px 0;max-width:42em}
+
+/* ---------- запись ---------- */
+.book{background:var(--grid),#fff;border-top:1px solid var(--cell)}
+.book .intro{margin-top:14px;max-width:40em}
+.book-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px clamp(28px,5vw,72px);margin-top:36px;align-items:start}
+form>fieldset,form>.f{margin-bottom:30px}
+legend,.f>label{display:block;padding:0;font:700 24px/1.3 var(--head);margin-bottom:10px}
+.hint{font-size:15px;margin:-4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input,.cell input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chip span{display:flex;align-items:center;justify-content:center;min-height:46px;min-width:46px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;line-height:1.25;transition:background .12s}
+.chip input:hover+span,.cell input:not(:disabled):hover+span{background:var(--wash)}
+.chip input:checked+span,.cell input:checked+span{background:var(--pen);border-color:var(--pen);color:#fff}
+.chip input:focus-visible+span,.cell input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+.slots{table-layout:fixed;max-width:560px;border-collapse:separate;border-spacing:0 6px}
+.slots col:first-child{width:54px}
+.slots th{font-weight:600;text-align:left}
+.slots td{padding:0 0 0 6px}
+.cell{position:relative;display:block}
+.cell span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;font-size:16px;white-space:nowrap}
+.cell input:disabled{cursor:default}
+.cell input:disabled+span{border:1.5px dashed #7c86b3;color:#5a6390}
+textarea{width:100%;min-height:92px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:3px;background:#fff;background:#fff;resize:vertical;display:block}
+.err{display:none;margin-top:10px;font-weight:600;background:#fff;border-left:6px solid var(--dot);padding:8px 12px}
+.err.show{display:block}
+/* обложка тетради заполняется вместе с формой */
+.sheet{position:sticky;top:20px;background:var(--cover);color:var(--cover-ink);border-radius:2px 10px 10px 2px;padding:clamp(26px,3vw,42px) clamp(20px,2.6vw,36px) clamp(22px,2.4vw,32px);box-shadow:inset 10px 0 12px -9px #14331b80,0 10px 26px -12px #14331b99}
+.sheet::before,.sheet::after{content:"";position:absolute;left:-1px;width:4px;height:30px;border-radius:2px;background:#8b938c}
+.sheet::before{top:22%}.sheet::after{bottom:22%}
+.sheet h3{font-size:clamp(42px,4.4vw,60px);text-align:center;line-height:1}
+.sheet .for{font:400 21px/1.3 var(--head);text-align:center;margin-top:6px}
+.cover{margin-top:26px;display:grid;gap:10px}
+.cover div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:end}
+.cover dt{font:400 20px/1.35 var(--head)}
+.cover dd{min-height:36px;border-bottom:1.5px solid var(--cover-ink);padding:0 4px;font:italic 22px/1.35 var(--head);color:#172593}
+.sheet pre{margin:22px 0 16px;font:400 16px/1.5 var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.sheet pre:not(.wait){background:#fff;color:var(--ink);padding:14px 16px}
+.sheet textarea{min-height:230px;margin:14px 0}
+.sheet .btn{width:100%}
+.sheet .fine{font-size:15px;margin-top:10px}
+.sheet :focus-visible{outline-color:var(--cover-ink)}
+.status{min-height:1.5em;margin-top:8px;font-weight:600}
+[hidden]{display:none!important}
+
+footer{background:var(--ink);color:#fff;padding-block:32px;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+footer :focus-visible{outline-color:#fff}
+
+/* на широком экране график уходит к правому краю */
+@media (min-width:1000px){.lab{margin-right:calc(-1*min(var(--pad),40px))}}
+@media (min-width:1000px) and (max-width:1199px){.under{grid-template-columns:1fr}.why{min-height:4.7em}}
+@media (max-width:999px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);padding-top:14px}
+  .lab{margin-top:26px}
+  .plot{margin-inline:calc(-1*var(--pad));height:min(calc(100vw + 10px),470px)}
+  .eq{font-size:clamp(33px,10.6vw,64px)}
+  .lesson-grid,.faq-grid,.book-grid,.month{grid-template-columns:minmax(0,1fr)}
+  .sheet{position:relative;top:0}
+}
+@media (max-width:719px){
+  .top nav a:not(:last-child){display:none}
+  .top{min-height:56px}
+  .hero-grid{padding-top:6px}
+  .lead{margin-top:14px}.cta{margin-top:18px}
+  .under{grid-template-columns:minmax(0,1fr)}
+  .knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .why{min-height:7.6em}
+  .task{flex-direction:column;align-items:stretch}
+  .steps li{grid-template-columns:1fr}
+  .plan{grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;padding:20px 0}
+  .plan h3{font-size:36px;align-self:center}
+  .plan .sum{font-size:34px}
+  .plan p{grid-column:1/-1;grid-row:2}
+  .plan .sum a{display:none}
+  .mt thead{display:none}
+  .mt tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:14px 0;gap:2px 14px}
+  .mt tbody th{grid-column:1/-1}
+  .mt th,.mt td{padding:0}
+  details p{padding-right:0}
+  form>.btn{width:100%}
+}
+@media (max-width:359px){h1{font-size:38px}.chip span{padding-inline:12px}.cell span{font-size:15px}.brand{font-size:19px;gap:8px}.top{gap:10px}.top nav a{font-size:15px}.pull{font-size:14px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">К содержанию</a>
+<div class="demo">Демонстрационный сайт. Репетитор, цены и условия вымышлены</div>
+
+<main id="main">
+<div class="hero" id="top">
+  <header class="in top">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 3Q16 45 27 3" fill="none" stroke="#2032b0" stroke-width="3.5" stroke-linecap="round"/><circle cx="16" cy="24" r="5" fill="#d3202f"/></svg><span data-t="name"></span></a>
+    <nav aria-label="Разделы"><a href="#lesson">Занятие</a><a href="#price">Цены</a><a href="#faq">Вопросы</a><a href="#book">Записаться</a></nav>
+  </header>
+  <div class="in hero-grid" id="content">
+    <div>
+      <h1 data-t="title"></h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="cta"><a class="btn" href="#book">Выбрать время</a><p data-t="ctaNote"></p></div>
+    </div>
+    <div class="lab" role="group" aria-label="Интерактивный график параболы">
+      <div class="eq" id="eq"></div>
+      <div class="full" id="full"></div>
+      <div class="plot" id="plot">
+        <svg id="svg" aria-hidden="true" focusable="false"></svg>
+        <div class="grab fresh" id="grab" tabindex="0" role="slider" aria-label="Вершина параболы. Стрелки двигают её на одну клетку вбок и вверх-вниз"></div>
+      </div>
+      <div class="under">
+        <div class="knobs" id="knobs"></div>
+        <div class="why" id="why"></div>
+      </div>
+      <div class="task" id="task"><svg viewBox="0 0 46 40" aria-hidden="true"><path d="M4 22L16 35L42 4"/></svg><p id="taskText" aria-live="polite"></p><button class="btn" id="taskBtn" type="button" hidden></button></div>
+      <div class="sr" id="live" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<section class="sec lesson" id="lesson">
+  <div class="in">
+    <h2>Почти половину занятия ученик решает сам</h2>
+    <div class="ruler" aria-hidden="true"><div class="bar" id="bar"></div><div class="marks" id="marks"></div></div>
+    <div class="lesson-grid">
+      <ol class="steps" id="steps"></ol>
+      <div class="note">
+        <h3>После занятия родитель получает короткий отчёт</h3>
+        <p>Без общих фраз: тема, что уже выходит, где ещё спотыкается. Вот как он выглядит.</p>
+        <dl class="msg" id="msg"></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec price" id="price">
+  <div class="in">
+    <h2>Два формата, оплата после занятия</h2>
+    <div class="plans" id="plans"></div>
+    <p class="terms" data-t="terms"></p>
+    <div class="month">
+      <div><h3>Сколько выйдет в месяц</h3><p class="sub">Считаем 4 недели. Это отправная точка: частоту обсудим на первой встрече.</p></div>
+      <table class="mt"><thead><tr><th scope="col">С чем приходят</th><th scope="col">С чего начинаем</th><th scope="col">За 4 недели</th></tr></thead><tbody id="month"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="in faq-grid">
+    <div><h2>О чём спрашивают родители</h2><p>Если вашего вопроса тут нет, впишите его в заявку. Отвечу до первой встречи.</p></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="sec book" id="book">
+  <div class="in">
+    <h2>Запись на первую встречу</h2>
+    <p class="intro" data-t="bookIntro"></p>
+    <div class="book-grid">
+      <form id="form" novalidate>
+        <fieldset><legend>Кто пишет</legend><div class="chips" id="fWho"></div></fieldset>
+        <fieldset id="fsGrade"><legend>Класс</legend><div class="chips" id="fGrade"></div><p class="err" id="eGrade">Выберите класс.</p></fieldset>
+        <fieldset id="fsGoal"><legend>Цель</legend><p class="hint" id="goalHint">Сначала выберите класс, список подстроится.</p><div class="chips" id="fGoal"></div><p class="err" id="eGoal">Выберите цель.</p></fieldset>
+        <fieldset><legend>Формат занятий</legend><div class="chips" id="fPlan"></div></fieldset>
+        <fieldset id="fsSlot"><legend>Когда удобно</legend><p class="hint">Отметьте всё, что подходит. Время московское.</p>
+          <table class="slots"><caption class="sr">Дни недели и время</caption><colgroup id="slotCols"></colgroup><tbody id="fSlots"></tbody></table>
+          <p class="err" id="eSlot">Отметьте хотя бы одно время.</p></fieldset>
+        <div class="f"><label for="note">Что сейчас труднее всего и что хотите спросить</label><p class="hint" id="noteHint">По желанию. Например: «не понимает дроби», «боится геометрии».</p><textarea id="note" maxlength="400" aria-describedby="noteHint"></textarea></div>
+        <button class="btn" type="submit">Собрать заявку</button>
+      </form>
+      <div class="sheet" id="sheet" tabindex="-1" aria-labelledby="sheetH">
+        <h3 id="sheetH">Тетрадь</h3>
+        <p class="for">для занятий по математике</p>
+        <dl class="cover"><div><dt>Класс</dt><dd id="cGrade"></dd></div><div><dt>Цель</dt><dd id="cGoal"></dd></div><div><dt>Когда</dt><dd id="cSlot"></dd></div></dl>
+        <pre id="out" class="wait"></pre>
+        <textarea id="outArea" hidden readonly aria-label="Текст заявки для ручного копирования"></textarea>
+        <button class="btn" id="copy" type="button" hidden>Скопировать</button>
+        <p class="status" id="status" role="status"></p>
+        <p class="fine">Это демонстрация: форма ничего не отправляет. На настоящем сайте заявка сразу уйдёт репетитору.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><div class="in"><p><span data-t="name"></span>. Демонстрационный сайт, все данные вымышлены.</p><a href="#top">Наверх, к параболе</a></div></footer>
+<noscript><p style="padding:20px">Для графика, цен и записи включите JavaScript.</p></noscript>
+
+<script>
+/* ===== ДАННЫЕ: меняются под реального репетитора ===== */
+const BIZ = {
+  name: 'Репетитор Пример',
+  title: 'Математика онлайн: 5–11 класс, ОГЭ и ЕГЭ',
+  lead: 'Ученик сам двигает графики, пробует и объясняет ход решения вслух. Так видно, в каком месте он сбивается, и следующую задачу можно подобрать точно под это место.',
+  meet: { min: 30, price: 0 },
+  plans: [
+    { id: '55', min: 55, price: 1900, text: 'Одна тема за раз. Подходит для 5–8 класса, школьной программы и спокойной подготовки к ОГЭ.' },
+    { id: '90', min: 90, price: 2800, text: 'Хватает времени на целый блок экзаменационных задач и его разбор. Обычно это 9–11 класс.' }
+  ],
+  terms: 'Оплата переводом после каждого занятия, абонемента нет. Материалы, проверка домашней работы и отчёт родителю входят в цену.',
+  // план занятия на 55 минут, сумма минут должна совпадать с форматом
+  lesson: [
+    { min: 5,  h: 'Что не вышло дома', p: 'Смотрим задачи, на которых ученик застрял. С них и начинаем.' },
+    { min: 15, h: 'Новая тема на одной задаче', p: 'Без лекции: общая онлайн-доска, рисунок или график, как тот, что вы двигали выше.' },
+    { min: 25, h: 'Ученик решает сам', p: 'Он пишет и объясняет, я задаю вопросы. Если ошибся, сначала ищет ошибку сам.' },
+    { min: 10, h: 'Итог и домашняя работа', p: 'Ученик своими словами говорит, что понял. Домашнее задание на 30–40 минут, не больше.' }
+  ],
+  report: [['Тема', 'вершина параболы'], ['Уже выходит', 'находит вершину по уравнению'], ['Пока путает', 'знак в скобке, сдвигает график не в ту сторону'], ['Задано', '5 задач до четверга']],
+  weeks: 4,
+  cases: [
+    { who: '5–8 класс, подтянуть школьную программу', plan: '55', times: 1 },
+    { who: '9 класс, ОГЭ', plan: '55', times: 2 },
+    { who: '11 класс, ЕГЭ, базовый уровень', plan: '55', times: 1 },
+    { who: '10–11 класс, ЕГЭ, профильный уровень', plan: '90', times: 2 }
+  ],
+  faq: [
+    ['Что, если не пойдёт контакт?', 'Для этого и нужна первая встреча: ребёнок пробует решать вместе со мной, а потом вы спрашиваете его без меня, хочет ли он продолжать. Если нет, просто напишите об этом, объяснять причину не обязательно. Остановиться можно и позже, после любого занятия: абонемента нет, возвращать нечего.'],
+    ['Обязательно ли включать камеру?', 'Нет. Нужны микрофон и экран, на котором видно общую доску. Многим подросткам без камеры спокойнее, а ход решения я и так вижу по записям. На первую встречу камеру лучше включить хотя бы на пару минут, чтобы познакомиться.'],
+    ['Как перенести занятие?', 'Напишите не позже чем за 12 часов, и перенесём бесплатно на свободное время. Если предупредить позже, занятие оплачивается наполовину. Внезапная болезнь не в счёт: тогда переносим без оплаты. Если отменить приходится мне, вы ничего не платите.'],
+    ['Вы гарантируете балл на экзамене?', 'Нет, и не стоит верить тем, кто гарантирует. Результат зависит от стартового уровня, времени до экзамена и самостоятельной работы. После первых занятий скажу честно, какие темы успеем закрыть, а какие под вопросом.'],
+    ['Что, если ребёнок не делает домашнее задание?', 'После первого раза сокращаю объём и выясняю причину: не понял, не успел или забыл. Если повторилось трижды подряд, пишу вам, и решаем вместе. Молча брать деньги за занятия без толку не буду.'],
+    ['Нужно ли родителю сидеть рядом?', 'Нет, при взрослых дети чаще боятся ошибиться. В 5–6 классе помогите подключиться к первому занятию, дальше ученик справится сам. О том, как идут дела, вы узнаете из отчёта.'],
+    ['Что понадобится из техники?', 'Ноутбук или планшет с интернетом, микрофон, ручка и бумага. С телефона заниматься можно, но доска на нём мелкая. Графический планшет покупать не нужно: решение можно сфотографировать и показать.'],
+    ['Когда вы не подойдёте?', 'Если экзамен через неделю и нужно «всё и сразу», если готовитесь к олимпиадам или если нужно решать контрольные за ученика. С этим не помогу и скажу сразу.']
+  ],
+  grades: [5, 6, 7, 8, 9, 10, 11],
+  goals: [
+    { t: 'Подтянуть школьную программу', g: [5, 6, 7, 8, 9, 10, 11] },
+    { t: 'Закрыть пробелы прошлых лет', g: [5, 6, 7, 8, 9, 10, 11] },
+    { t: 'Подготовиться к ОГЭ', g: [8, 9] },
+    { t: 'Подготовиться к ЕГЭ, база', g: [10, 11] },
+    { t: 'Подготовиться к ЕГЭ, профиль', g: [10, 11] }
+  ],
+  days: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'],
+  slots: [[15, 17], [17, 19], [19, 21]],          // часы начала и конца
+  busy: { 'Вт': [1], 'Чт': [2], 'Пт': [2], 'Сб': [2] } // номера занятых промежутков
+};
+/* ===== конец данных ===== */
+
+const $ = id => document.getElementById(id);
+const NB = ' ';
+const rub = n => String(n).replace(/\B(?=(\d{3})+$)/g, NB) + NB + '₽';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const planBy = id => BIZ.plans.find(p => p.id === id);
+const meetText = BIZ.meet.min + NB + 'минут, ' + (BIZ.meet.price ? rub(BIZ.meet.price) : 'бесплатно');
+
+/* ---------- тексты из данных ---------- */
+const T = {
+  name: BIZ.name, title: BIZ.title, lead: BIZ.lead, terms: BIZ.terms,
+  ctaNote: `Первая встреча: ${meetText}. Дальше от ${rub(Math.min(...BIZ.plans.map(p => p.price)))} за занятие.`,
+  bookIntro: `${meetText[0].toUpperCase() + meetText.slice(1)}. Знакомимся, решаем пару задач и договариваемся, с чего начать.`
+};
+// диапазоны вида «5–11 класс» не разрываем между строками
+document.querySelectorAll('[data-t]').forEach(e => e.innerHTML = esc(T[e.dataset.t]).replace(/\d+–\d+( [а-яё]+)?,?/g, '<span class="nw">$&</span>').replace('ОГЭ и ЕГЭ', '<span class="nw">$&</span>'));
+
+(() => {
+  const total = BIZ.lesson.reduce((s, x) => s + x.min, 0);
+  let t = 0, marks = '<span style="left:0">0</span>';
+  $('bar').innerHTML = BIZ.lesson.map((s, i) => `<span class="c${i % 4}" style="flex:${s.min} 1 0">${s.min}${s.min >= 20 ? NB + 'минут' : ''}</span>`).join('');
+  $('steps').innerHTML = BIZ.lesson.map((s, i) => {
+    const from = t; t += s.min;
+    marks += `<span style="left:${t / total * 100}%">${t}</span>`;
+    return `<li><div class="t"><i class="c${i % 4}" aria-hidden="true"></i>${from}–${t} мин</div><div><h3>${s.h}</h3><p>${s.p}</p></div></li>`;
+  }).join('');
+  $('marks').innerHTML = marks;
+  $('msg').innerHTML = BIZ.report.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+  $('plans').innerHTML = BIZ.plans.map(p => `<div class="plan"><h3>${p.min} минут</h3><p>${p.text}</p><div class="sum">${rub(p.price)}<a href="#book" data-plan="${p.id}" aria-label="Записаться, формат ${p.min} минут">Записаться</a></div></div>`).join('');
+  const times = n => n === 1 ? '1 раз в неделю' : n + (n < 5 ? ' раза' : ' раз') + ' в неделю';
+  $('month').innerHTML = BIZ.cases.map(c => { const p = planBy(c.plan);
+    return `<tr><th scope="row">${c.who}</th><td>${p.min} минут, ${times(c.times)}</td><td>${rub(p.price * c.times * BIZ.weeks)}</td></tr>`; }).join('');
+  $('faqList').innerHTML = BIZ.faq.map((f, i) => `<details${i ? '' : ' open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+})();
+
+/* ---------- парабола: y = a(x − m)² + n ---------- */
+const A = [-2, -1, -0.5, 0.5, 1, 2], MAXM = 4, MAXN = 5;
+const num = v => String(Math.round(v * 100) / 100).replace('-', '−').replace('.', ',');
+const signed = v => (v < 0 ? ' − ' : ' + ') + num(Math.abs(v));
+const glue = t => t.replace(/ ([=±−+]) /g, NB + '$1' + NB);   // формулы не рвём между строками
+const coef = a => a === 1 ? '' : a === -1 ? '−' : num(a);
+
+const Parab = {
+  vertexForm(a, m, n, mark = x => x) {
+    const A1 = a === 1 ? '' : a === -1 ? '−' : mark(num(a));
+    const br = m === 0 ? 'x<sup>2</sup>' : `<i>(</i>x ${m < 0 ? '+' : '−'} ${mark(num(Math.abs(m)))}<i>)</i><sup>2</sup>`;
+    return `y = ${A1}${br}${n ? ` ${n < 0 ? '−' : '+'} ${mark(num(Math.abs(n)))}` : ''}`;
+  },
+  std(a, m, n) { return { b: -2 * a * m + 0, c: a * m * m + n }; },
+  stdForm(a, m, n) {
+    const { b, c } = this.std(a, m, n);
+    const bx = b === 0 ? '' : (b < 0 ? ' − ' : ' + ') + (Math.abs(b) === 1 ? '' : num(Math.abs(b))) + 'x';
+    return `y = ${coef(a)}x<sup>2</sup>${bx}${c ? signed(c) : ''}`;
+  },
+  roots(a, m, n) {                       // (x − m)² = −n/a
+    const k = -n / a;
+    if (n === 0) return { count: 1, x: [m] };
+    if (k < 0) return { count: 0, x: [] };
+    const r = Math.sqrt(k);
+    return { count: 2, x: [m - r, m + r], k, exact: Number.isInteger(r) };
+  },
+  rootsText(a, m, n) {
+    const r = this.roots(a, m, n);
+    if (r.count === 0) return 'Ось x не пересекает: действительных корней нет.';
+    if (r.count === 1) return `Касается оси x в одной точке: x = ${num(m)}. Корень один.`;
+    if (r.exact) return `Пересекает ось x в двух точках: x = ${num(r.x[0])} и x = ${num(r.x[1])}.`;
+    return `Два корня: x = ${m ? num(m) + ' ' : ''}±${m ? ' ' : ''}√${num(r.k)}, то есть примерно ${num(r.x[0])} и ${num(r.x[1])}.`;
+  },
+  why(a, m, n, last) {
+    if (last === 'n') return n > 0 ? `Вершина поднята на ${num(n)}: в конце уравнения прибавили ${num(n)}.`
+      : n < 0 ? `Вершина опущена на ${num(-n)}: в конце уравнения вычли ${num(-n)}.`
+      : 'Вершина лежит на оси x, в конце ничего не прибавляем.';
+    if (last === 'a') return `Ветви смотрят ${a > 0 ? 'вверх' : 'вниз'}, потому что a ${a > 0 ? 'больше' : 'меньше'} нуля. ` +
+      (Math.abs(a) > 1 ? 'Парабола вытянулась и стала у́же обычной.' : Math.abs(a) < 1 ? 'Парабола стала шире обычной.' : `Ширина обычная, как у y = ${a > 0 ? '' : '−'}x².`);
+    return m > 0 ? `Вершина ушла вправо на ${num(m)}, а в скобке минус: x − ${num(m)}. Всё верно: скобка равна нулю при x = ${num(m)}.`
+      : m < 0 ? `Вершина ушла влево на ${num(-m)}, а в скобке плюс: x + ${num(-m)}. Всё верно: скобка равна нулю при x = ${num(m)}.`
+      : 'Вершина на оси y: сдвига вбок нет, скобка не нужна.';
+  }
+};
+
+const TASKS = [
+  { q: 'Потяните красную точку так, чтобы парабола совсем не задевала ось x.',
+    ok: s => Parab.roots(s.a, s.m, s.n).count === 0,
+    done: s => `Вершина ${s.n > 0 ? 'выше' : 'ниже'} оси, а ветви идут ${s.a > 0 ? 'вверх' : 'вниз'}, до оси им не добраться. Дискриминант отрицательный.` },
+  { q: 'Теперь пусть парабола касается оси x ровно в одной точке.',
+    ok: s => s.n === 0, done: () => 'Вершина лежит на самой оси, поэтому корень один. Дискриминант равен нулю.' },
+  { q: 'Сделайте так, чтобы парабола пересекала ось x в точках 1 и 5.',
+    ok: s => { const r = Parab.roots(s.a, s.m, s.n); return r.count === 2 && r.x[0] === 1 && r.x[1] === 5; },
+    done: () => 'Вершина стоит ровно посередине между корнями: (1 + 5) : 2 = 3. Это пригодится и без графика.' }
+];
+
+const st = { a: 1, m: 2, n: -4, last: 'm' };
+const view = { a: 1, m: 2, n: -4 };
+const geo = { w: 0, h: 0, u: 30, ox: 0, oy: 0 };
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+let task = 0, solved = false, raf = 0, liveT = 0;
+const X = x => geo.ox + x * geo.u, Y = y => geo.oy - y * geo.u;
+
+$('knobs').innerHTML = [['a', 'коэффициент a', 'меньше', 'больше'], ['m', 'вершина по x', 'левее', 'правее'], ['n', 'вершина по y', 'ниже', 'выше']].map(([k, l, d, u]) =>
+  `<div class="knob" role="group" aria-label="${l}"><output id="o_${k}"></output><div><button type="button" data-k="${k}" data-d="-1" aria-label="${l}: ${d}">−</button><button type="button" data-k="${k}" data-d="1" aria-label="${l}: ${u}">+</button></div></div>`).join('');
+
+function measure() {
+  const r = $('plot').getBoundingClientRect();
+  geo.w = r.width; geo.h = r.height;
+  if (!r.width) return;
+  geo.u = Math.min(r.width / 12.4, r.height / 12.9);
+  geo.ox = Math.round(r.width / 2); geo.oy = Math.round(r.height / 2);
+  const hb = $('top').getBoundingClientRect(), hs = $('top').style;
+  hs.setProperty('--u', geo.u + 'px'); hs.setProperty('--gx', (r.left - hb.left + geo.ox - .5) + 'px'); hs.setProperty('--gy', (r.top - hb.top + geo.oy - .5) + 'px');
+  draw();
+}
+function bez(a, m, n, x0, x1) {          // точная дуга параболы одной кривой Безье
+  const f = x => a * (x - m) ** 2 + n, cy = f(x0) + a * (x0 - m) * (x1 - x0);
+  return `M${X(x0)} ${Y(f(x0))}Q${X((x0 + x1) / 2)} ${Y(cy)} ${X(x1)} ${Y(f(x1))}`;
+}
+function draw() {
+  const { a, m, n } = view, { w, h, u } = geo;
+  const xl = -geo.ox / u, xr = (w - geo.ox) / u, yb = -(h - geo.oy) / u, yt = geo.oy / u;
+  let s = '';
+  // подпись не ставим там, где по ней прошла бы линия графика
+  const near = (px, py) => { const x = (px - geo.ox) / u, y = (geo.oy - py) / u, k = 2 * a * (x - m); return Math.abs(a * (x - m) ** 2 + n - y) / Math.hypot(1, k) * u < 13; };
+  const rt = Parab.roots(st.a, st.m, st.n), still = view.a === st.a && view.m === st.m && view.n === st.n;
+  // точные корни подписываем жирно снаружи от ветвей
+  const tags = still && rt.exact ? rt.x.map((x, i) => [x, X(x) + (i ? 15 : -15), geo.oy + (a > 0 ? 22 : -12)]).filter(t => t[1] > 12 && t[1] < w - 30) : [];
+  // закрашенная часть между корнями
+  if (Math.abs(a) > .05 && -n / a > 0) { const r = Math.sqrt(-n / a); s += `<path class="area" d="${bez(a, m, n, m - r, m + r)}Z"/>`; }
+  s += `<path class="ax" d="M0 ${geo.oy}H${w}M${geo.ox} 0V${h}"/>`;
+  let ticks = '', nums = '';
+  for (let i = Math.ceil(xl + .3); i <= xr - .3; i++) if (i) { ticks += `M${X(i)} ${geo.oy - 5}v10`; if (!near(X(i), geo.oy + 15) && !tags.some(t => a > 0 && Math.abs(t[1] - X(i)) < 24)) nums += `<text class="num" text-anchor="middle" x="${X(i) - (i < 0 ? 4 : 0)}" y="${geo.oy + 20}">${num(i)}</text>`; }
+  for (let i = Math.ceil(yb + .8); i <= yt - .8; i++) if (i) { ticks += `M${geo.ox - 5} ${Y(i)}h10`; if (!near(geo.ox - 17, Y(i)) && !near(geo.ox - 8, Y(i))) nums += `<text class="num" text-anchor="end" x="${geo.ox - 10}" y="${Y(i) + 4.5}">${num(i)}</text>`; }
+  s += `<path class="tick" d="${ticks}"/>${nums}`;
+  s += `<text class="axn halo" x="${w - 16}" y="${geo.oy - 10}" text-anchor="end">x</text><text class="axn halo" x="${geo.ox + 12}" y="44">y</text>`;
+  const ext = 2;
+  if (Math.abs(m) + Math.abs(n) > .02) s += `<path class="base" d="${bez(a, 0, 0, xl - ext, xr + ext)}"/>`;
+  s += `<path class="drop" d="M${X(m)} ${Y(n)}V${geo.oy + (n < -1 ? 27 : 0)}M${X(m)} ${Y(n)}H${geo.ox - (m < -1 ? 32 : 0)}"/>`;
+  s += `<path class="curve" d="${bez(a, m, n, xl - ext, xr + ext)}"/>`;
+  const r = Math.abs(a) > .05 && Math.abs(n) > .02 ? -n / a : -1;
+  if (r > 0) for (const x of [m - Math.sqrt(r), m + Math.sqrt(r)]) if (x > xl && x < xr) s += `<circle class="root" cx="${X(x)}" cy="${geo.oy}" r="6.5"/>`;
+  for (const [x, px, py] of tags) s += `<text class="coord halo" text-anchor="${px < X(x) ? 'end' : 'start'}" x="${px < X(x) ? px + 5 : px - 5}" y="${py}">${num(x)}</text>`;
+  const px0 = Math.min(X(m) + 44, w - (w < 360 ? 78 : 106));
+  if ($('grab').classList.contains('fresh')) s += `<text class="pull" x="${px0}" y="${Y(n) + 2}">потяните<tspan x="${px0}" dy="19">за точку</tspan></text>`;
+  // подпись вершины со стороны, свободной от ветвей
+  let side = a > 0 ? 1 : -1;
+  if (side > 0 && Y(n) + 42 > h - 16) side = -1; else if (side < 0 && Y(n) - 36 < 30) side = 1;   // у края поля подпись уходит внутрь
+  const lx = Math.max(38, Math.min(w - 38, X(m)));
+  s += `<text class="coord halo" text-anchor="middle" x="${lx}" y="${Y(n) + (side > 0 ? 42 : -36)}">(${num(st.m)}; ${num(st.n)})</text>`;
+  $('svg').innerHTML = s;
+  $('grab').style.transform = `translate(${X(m)}px,${Y(n)}px)`;
+}
+function tick() {
+  let go = false;
+  for (const k of ['a', 'm', 'n']) { const d = st[k] - view[k]; if (Math.abs(d) < .012) view[k] = st[k]; else { view[k] += d * .34; go = true; } }
+  draw();
+  raf = go ? requestAnimationFrame(tick) : 0;
+}
+function refresh() {
+  const { a, m, n } = st, mark = x => `<b>${x}</b>`;
+  $('eq').innerHTML = Parab.vertexForm(a, m, n, mark);
+  $('full').innerHTML = `<span>без скобок:</span> ${Parab.stdForm(a, m, n)}`;
+  $('why').innerHTML = `<p>${glue(Parab.why(a, m, n, st.last))}</p><p>${glue(Parab.rootsText(a, m, n))}</p>`;
+  $('o_a').textContent = `a = ${num(a)}`; $('o_m').textContent = `x = ${num(m)}`; $('o_n').textContent = `y = ${num(n)}`;
+  const lim = { a: [A[0], A[A.length - 1]], m: [-MAXM, MAXM], n: [-MAXN, MAXN] };
+  document.querySelectorAll('.knob button').forEach(b => b.setAttribute('aria-disabled', st[b.dataset.k] === lim[b.dataset.k][b.dataset.d < 0 ? 0 : 1]));
+  const g = $('grab');
+  g.setAttribute('aria-valuemin', -MAXM); g.setAttribute('aria-valuemax', MAXM); g.setAttribute('aria-valuenow', m);
+  g.setAttribute('aria-valuetext', `x ${num(m)}, y ${num(n)}`);
+  if (calm.matches) { Object.assign(view, { a, m, n }); draw(); } else if (!raf) raf = requestAnimationFrame(tick);
+}
+function setState(next) {
+  const c = { ...st, ...next };
+  c.m = Math.max(-MAXM, Math.min(MAXM, Math.round(c.m))) + 0; c.n = Math.max(-MAXN, Math.min(MAXN, Math.round(c.n))) + 0;
+  if (c.a === st.a && c.m === st.m && c.n === st.n) return false;
+  st.last = c.a !== st.a ? 'a' : c.m !== st.m ? 'm' : 'n';
+  st.a = c.a; st.m = c.m; st.n = c.n;
+  $('grab').classList.remove('fresh');
+  refresh(); return true;
+}
+function commit() {                      // проверяем задание, когда действие закончено
+  if (!solved && TASKS[task].ok(st)) { solved = true; showTask(); }
+  clearTimeout(liveT);
+  liveT = setTimeout(() => { $('live').textContent = Parab.why(st.a, st.m, st.n, st.last) + ' ' + Parab.rootsText(st.a, st.m, st.n); }, 500);
+}
+function showTask() {
+  const t = TASKS[task], last = task === TASKS.length - 1;
+  $('task').classList.toggle('ok', solved);
+  $('taskText').innerHTML = solved ? `<b>Верно!</b> ${t.done(st)}` : `<b>Задание ${task + 1} из ${TASKS.length}</b> ${t.q}`;
+  const b = $('taskBtn'); b.hidden = !solved; b.textContent = last ? 'Начать сначала' : 'Дальше';
+}
+$('taskBtn').onclick = () => {
+  if (task === TASKS.length - 1) { task = 0; solved = false; setState({ a: 1, m: 2, n: -4 }); }
+  else { task++; solved = TASKS[task].ok(st); }
+  showTask(); $('grab').focus({ preventScroll: true });
+};
+$('knobs').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = b.dataset.k, d = +b.dataset.d;
+  const v = k === 'a' ? A[Math.max(0, Math.min(A.length - 1, A.indexOf(st.a) + d))] : st[k] + d;
+  if (setState({ [k]: v })) commit();
+};
+(() => {
+  const g = $('grab'); let drag = null;
+  g.addEventListener('pointerdown', e => {
+    if (e.button) return;
+    const r = $('plot').getBoundingClientRect();
+    drag = { id: e.pointerId, dx: e.clientX - r.left - X(st.m), dy: e.clientY - r.top - Y(st.n) };
+    g.setPointerCapture(e.pointerId); g.classList.add('on');
+  });
+  g.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const r = $('plot').getBoundingClientRect();
+    setState({ m: (e.clientX - r.left - drag.dx - geo.ox) / geo.u, n: (geo.oy - (e.clientY - r.top - drag.dy)) / geo.u });
+  });
+  const end = e => { if (!drag || e.pointerId !== drag.id) return; drag = null; g.classList.remove('on'); commit(); };
+  g.addEventListener('pointerup', end); g.addEventListener('pointercancel', end);
+  g.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+  g.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (!d || e.ctrlKey || e.altKey || e.metaKey) return;
+    e.preventDefault(); if (setState({ m: st.m + d[0], n: st.n + d[1] })) commit();
+  });
+})();
+refresh(); showTask();
+if ('ResizeObserver' in window) { const ro = new ResizeObserver(measure); ro.observe($('plot')); ro.observe($('top')); } else addEventListener('resize', measure);
+measure();
+
+/* ---------- запись ---------- */
+const chip = (name, val, label, on) => `<label class="chip"><input type="radio" name="${name}" value="${esc(val)}"${on ? ' checked' : ''}><span>${label}</span></label>`;
+$('fWho').innerHTML = chip('who', 'parent', 'Родитель', true) + chip('who', 'self', 'Сам ученик');
+$('fGrade').innerHTML = BIZ.grades.map(g => chip('grade', g, g)).join('');
+$('fPlan').innerHTML = BIZ.plans.map(p => chip('plan', p.id, `${p.min} минут, ${rub(p.price)}`)).join('') + chip('plan', '', 'Решим на встрече', true);
+$('slotCols').innerHTML = '<col>' + BIZ.slots.map(() => '<col>').join('');
+$('fSlots').innerHTML = BIZ.days.map(d => `<tr><th scope="row">${d}</th>${BIZ.slots.map((s, i) => {
+  const off = (BIZ.busy[d] || []).includes(i);
+  return `<td><label class="cell"><input type="checkbox" name="slot" value="${d}|${i}" aria-label="${d}, с ${s[0]} до ${s[1]}${off ? ', занято' : ''}"${off ? ' disabled' : ''}><span>${off ? 'занято' : s[0] + '–' + s[1]}</span></label></td>`; }).join('')}</tr>`).join('');
+
+const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+let tried = false;
+
+function renderGoals() {
+  const g = +val('grade'), was = val('goal');
+  $('goalHint').hidden = !!g;
+  $('fGoal').innerHTML = g ? BIZ.goals.filter(x => x.g.includes(g)).map(x => chip('goal', x.t, x.t, x.t === was)).join('') : '';
+}
+function slotLines(picked) {              // соседние промежутки склеиваем: 15–17 и 17–19 в 15:00–19:00
+  return BIZ.days.map(d => {
+    const r = [];
+    BIZ.slots.forEach((s, i) => { if (!picked.includes(d + '|' + i)) return;
+      const l = r[r.length - 1]; if (l && l[1] === s[0]) l[1] = s[1]; else r.push([...s]); });
+    return r.length ? `${d}: ${r.map(x => `${x[0]}:00–${x[1]}:00`).join(', ')}` : '';
+  }).filter(Boolean);
+}
+function build(o) {
+  const p = planBy(o.plan);
+  return [
+    o.who === 'self' ? `Здравствуйте! Хочу записаться на первую встречу по математике (${meetText}).`
+                     : `Здравствуйте! Хочу записать ребёнка на первую встречу по математике (${meetText}).`,
+    '', `Класс: ${o.grade}`, `Цель: ${o.goal[0].toLowerCase() + o.goal.slice(1)}`,
+    `Формат занятий: ${p ? `${p.min} минут, ${rub(p.price)}` : 'решим на встрече'}`,
+    'Удобное время (московское):', ...slotLines(o.slots).map(x => '  ' + x),
+    ...(o.note ? [`Комментарий: ${o.note}`] : [])
+  ].join('\n');
+}
+function readForm() {
+  return { who: val('who'), grade: val('grade'), goal: val('goal'), plan: val('plan'),
+    slots: [...document.querySelectorAll('input[name=slot]:checked')].map(i => i.value), note: $('note').value.trim() };
+}
+function update() {
+  const o = readForm(), bad = [];
+  if (!o.grade) bad.push('Grade'); if (!o.goal) bad.push('Goal'); if (!o.slots.length) bad.push('Slot');
+  ['Grade', 'Goal', 'Slot'].forEach(k => { const on = tried && bad.includes(k); $('e' + k).classList.toggle('show', on);
+    on ? $('fs' + k).setAttribute('aria-describedby', 'e' + k) : $('fs' + k).removeAttribute('aria-describedby'); });
+  const ready = tried && !bad.length;
+  $('out').classList.toggle('wait', !ready);
+  const names = { Grade: 'класс', Goal: 'цель', Slot: 'удобное время' };
+  $('out').textContent = ready ? build(o) : bad.length ? `Осталось выбрать: ${bad.map(k => names[k]).join(', ')}.` : 'Всё выбрано. Нажмите «Собрать заявку», и здесь появится готовый текст.';
+  $('cGrade').textContent = o.grade || ''; $('cGoal').textContent = o.goal || ''; $('cSlot').textContent = slotLines(o.slots).join('; ');
+  $('copy').hidden = !ready; $('out').hidden = false; $('outArea').hidden = true; $('status').textContent = '';
+  return bad;
+}
+$('form').addEventListener('change', e => { if (e.target.name === 'grade') renderGoals(); update(); });
+$('note').addEventListener('input', update);
+$('form').addEventListener('submit', e => {
+  e.preventDefault(); tried = true;
+  const bad = update(), smooth = calm.matches ? 'auto' : 'smooth';
+  if (bad.length) { const fs = $('fs' + bad[0]), i = fs.querySelector('input:not(:disabled)') || $('fGrade').querySelector('input');
+    i.focus({ preventScroll: true }); fs.scrollIntoView({ block: 'center', behavior: smooth }); }
+  else { $('sheet').focus({ preventScroll: true }); $('sheet').scrollIntoView({ block: 'nearest', behavior: smooth }); }
+});
+$('copy').onclick = async () => {
+  const text = $('out').textContent, ok = () => { $('status').textContent = 'Текст скопирован.'; };
+  try { await navigator.clipboard.writeText(text); return ok(); } catch (e) {}
+  const a = $('outArea'); a.value = text; a.hidden = false; $('out').hidden = true; a.focus(); a.select();
+  let done = false; try { done = document.execCommand('copy'); } catch (e) {}
+  if (done) { a.hidden = true; $('out').hidden = false; $('copy').focus(); ok(); }
+  else $('status').textContent = 'Текст выделен: скопируйте его вручную.';
+};
+document.querySelectorAll('[data-plan]').forEach(l => l.addEventListener('click', () => {
+  const i = document.querySelector(`input[name=plan][value="${l.dataset.plan}"]`); if (i) { i.checked = true; update(); } }));
+update();
+</script>
+</body>
+</html>
